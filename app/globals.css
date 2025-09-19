@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Making background even more vibrant light blue to make website pop */
+  --background: #87ceeb; /* Sky Blue - more vibrant and eye-catching */
+  --foreground: #1e3a8a; /* Dark blue text for contrast */
+  --card: rgba(255, 255, 255, 0.95); /* More opaque white cards for better contrast */
+  --card-foreground: #1e3a8a; /* Dark blue text on cards */
+  --popover: rgba(255, 255, 255, 0.98); /* Nearly opaque popover for better readability */
+  --popover-foreground: #1e3a8a; /* Dark blue popover text */
+  --primary: #3b82f6; /* Darker blue for primary actions */
+  --primary-foreground: #ffffff; /* White text on primary buttons */
+  --secondary: #ffc0cb; /* Light Pink for secondary actions */
+  --secondary-foreground: #1e3a8a; /* Dark blue text on secondary buttons */
+  --muted: rgba(255, 255, 255, 0.8); /* More opaque muted background */
+  --muted-foreground: #1e3a8a; /* Dark blue text on muted areas */
+  --accent: #ffb6c1; /* Light Pink accent */
+  --accent-foreground: #1e3a8a; /* Dark blue text on accent areas */
+  --destructive: #dc2626; /* Red for destructive actions */
+  --destructive-foreground: #ffffff; /* White text on destructive buttons */
+  --border: rgba(255, 255, 255, 0.4); /* More visible border */
+  --input: rgba(255, 255, 255, 0.95); /* More opaque input background */
+  --ring: #3b82f6; /* Blue ring for focused elements */
+  --chart-1: #ffc0cb; /* Light Pink for chart */
+  --chart-2: #3b82f6; /* Blue for chart */
+  --chart-3: rgba(255, 255, 255, 0.9); /* More opaque white for chart */
+  --chart-4: #ffb6c1; /* Light Pink for chart */
+  --chart-5: #ffffff; /* White for chart */
+  --radius: 1rem; /* More rounded corners for softer look */
+  --sidebar: rgba(255, 255, 255, 0.15); /* Slightly more visible sidebar */
+  --sidebar-foreground: #1e3a8a; /* Dark blue text in sidebar */
+  --sidebar-primary: #3b82f6; /* Blue primary sidebar color */
+  --sidebar-primary-foreground: #ffffff; /* White text in primary sidebar */
+  --sidebar-accent: #ffc0cb; /* Pink accent color in sidebar */
+  --sidebar-accent-foreground: #1e3a8a; /* Dark blue text in sidebar accent */
+  --sidebar-border: rgba(255, 255, 255, 0.3); /* More visible border in sidebar */
+  --sidebar-ring: #3b82f6; /* Blue ring for sidebar items */
+}
+
+.dark {
+  /* Updated dark mode to maintain the light, calming aesthetic */
+  --background: #1f2937; /* Darker background */
+  --foreground: #f9fafb; /* Light text */
+  --card: #374151; /* Dark cards */
+  --card-foreground: #f9fafb; /* Light text on cards */
+  --popover: #374151; /* Dark popover */
+  --popover-foreground: #f9fafb; /* Light popover text */
+  --primary: #60a5fa; /* Slightly darker blue for dark mode */
+  --primary-foreground: #ffffff; /* White text on primary */
+  --secondary: #f472b6; /* Slightly darker pink for dark mode */
+  --secondary-foreground: #ffffff; /* White text on secondary */
+  --muted: #4b5563; /* Dark muted background */
+  --muted-foreground: #d1d5db; /* Light text on muted */
+  --accent: #ec4899; /* Darker pink accent for dark mode */
+  --accent-foreground: #ffffff; /* White text on accent */
+  --destructive: #ef4444; /* Red for destructive actions */
+  --destructive-foreground: #ffffff; /* White text on destructive */
+  --border: #4b5563; /* Dark border */
+  --input: #374151; /* Dark input background */
+  --ring: #60a5fa; /* Blue ring for focused elements */
+  --chart-1: #f472b6; /* Pink for chart */
+  --chart-2: #60a5fa; /* Blue for chart */
+  --chart-3: #93c5fd; /* Light blue for chart */
+  --chart-4: #f9a8d4; /* Light pink for chart */
+  --chart-5: #6b7280; /* Gray for chart */
+  --sidebar: #1f2937; /* Dark sidebar */
+  --sidebar-foreground: #f9fafb; /* Light text in sidebar */
+  --sidebar-primary: #60a5fa; /* Blue primary in sidebar */
+  --sidebar-primary-foreground: #ffffff; /* White text on primary */
+  --sidebar-accent: #f472b6; /* Pink accent in sidebar */
+  --sidebar-accent-foreground: #ffffff; /* White text on accent */
+  --sidebar-border: #4b5563; /* Dark border in sidebar */
+  --sidebar-ring: #60a5fa; /* Blue ring in sidebar */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  html {
+    background-color: #87ceeb !important;
+    /* Ensure proper scaling on mobile devices */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    background-color: #87ceeb !important;
+    /* Prevent horizontal scrolling */
+    overflow-x: hidden;
+    /* Better font rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Responsive container utilities */
+  .container-responsive {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Responsive text scaling */
+  .text-responsive-xl {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl;
+  }
+  
+  .text-responsive-lg {
+    @apply text-lg sm:text-xl md:text-2xl lg:text-3xl;
+  }
+  
+  .text-responsive-base {
+    @apply text-sm sm:text-base md:text-lg;
+  }
+  
+  /* Responsive spacing */
+  .space-responsive {
+    @apply space-y-4 sm:space-y-6 md:space-y-8 lg:space-y-10;
+  }
+  
+  /* Responsive grid */
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8;
+  }
+  
+  /* Mobile-first button sizing */
+  .btn-responsive {
+    @apply w-full sm:w-auto px-4 py-2 sm:px-6 sm:py-3 text-sm sm:text-base;
+  }
+  
+  /* Responsive modal sizing */
+  .modal-responsive {
+    @apply w-[95vw] sm:w-[90vw] md:w-[80vw] lg:w-[70vw] xl:w-[60vw] max-w-4xl;
+  }
+  
+  /* Responsive sidebar */
+  .sidebar-responsive {
+    @apply w-16 sm:w-64 md:w-72 lg:w-80;
+  }
+  
+  /* Touch-friendly interactive elements */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Prevent zoom on input focus (iOS) */
+  input, textarea, select {
+    font-size: 16px;
+  }
+  
+  /* Responsive image scaling */
+  img {
+    @apply max-w-full h-auto;
+  }
+  
+  /* Better mobile scrolling */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+}
